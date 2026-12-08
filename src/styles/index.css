@@ -1,0 +1,53 @@
+@import "tailwindcss";
+@import "@fontsource/ibm-plex-sans-arabic/300.css";
+@import "@fontsource/ibm-plex-sans-arabic/400.css";
+@import "@fontsource/ibm-plex-sans-arabic/500.css";
+@import "@fontsource/ibm-plex-sans-arabic/600.css";
+@import "@fontsource/ibm-plex-sans-arabic/700.css";
+
+@custom-variant wide (@media (min-width: 900px) and (min-aspect-ratio: 6/5));
+
+@theme {
+  --color-green: #254C38;
+  --color-gold: #C4A477;
+  --color-ivory: #F6F1E6;
+  --color-terra: #A35D40;
+  --color-brown: #392E26;
+  --color-sand: #E9DFCB;
+  --font-sans: "IBM Plex Sans Arabic", system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--color-ivory);
+  color: var(--color-brown);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+::selection { background: var(--color-gold); color: var(--color-brown); }
+
+/* Subtle najdi triangle band used as an ornamental divider */
+.ornament {
+  height: 10px;
+  background:
+    linear-gradient(135deg, transparent 50%, var(--color-gold) 50%) 0 0 / 14px 10px repeat-x,
+    linear-gradient(225deg, transparent 50%, var(--color-gold) 50%) 7px 0 / 14px 10px repeat-x;
+  opacity: .55;
+}
+.paper {
+  background-color: var(--color-ivory);
+  background-image: radial-gradient(rgba(57,46,38,.05) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+.focus-ring:focus-visible { outline: 2px solid var(--color-terra); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+}
+
+@keyframes kenburns { from { transform: scale(1.06) translate(0, 0); } to { transform: scale(1.12) translate(-1.5%, -1%); } }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes shadowPulse { 0%, 100% { transform: scale(1); opacity: .55; } 50% { transform: scale(.9); opacity: .38; } }
